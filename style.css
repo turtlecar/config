@@ -1,0 +1,214 @@
+/* ==========================================================
+ * Waybar style.css — dwm-look, Gruvbox Dark
+ * Fonts: Iosevka Nerd Font + Noto Color Emoji, 16px
+ * ========================================================== */
+
+/* ---- Gruvbox Dark palette ---- */
+@define-color bg0      #282828;
+@define-color bg1      #3c3836;
+@define-color bg2      #504945;
+@define-color fg       #ebdbb2;
+@define-color fg4      #a89984;
+@define-color gray     #928374;
+
+@define-color red      #cc241d;
+@define-color green    #98971a;
+@define-color yellow   #d79921;
+@define-color orange   #d65d0e;
+
+@define-color b_red    #fb4934;
+@define-color b_green  #b8bb26;
+@define-color b_yellow #fabd2f;
+@define-color b_blue   #83a598;
+@define-color b_purple #d3869b;
+@define-color b_aqua   #8ec07c;
+@define-color b_orange #fe8019;
+
+/* ---- Reset: flat, square, dwm-like ---- */
+* {
+    font-family: "Iosevka Nerd Font", "Noto Color Emoji";
+    font-size: 16px;
+    font-weight: 900;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    text-shadow: none;
+    transition: none;
+}
+
+/* ---- The bar ---- */
+window#waybar {
+    background-color: @bg0;
+    color: @fg;
+    border-top: 3px solid @orange;
+}
+
+/* ---- Tooltips ---- */
+tooltip {
+    background-color: @bg0;
+    border: 3px solid @orange;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 2px 4px;
+}
+
+/* ---- Shared module padding ---- */
+#mode,
+#mpris,
+#custom-weather,
+#clock,
+#idle_inhibitor,
+#pulseaudio,
+#backlight,
+#disk,
+#memory,
+#cpu,
+#battery,
+#tray {
+    padding: 0 10px;
+    background-color: transparent;
+}
+
+/* ---- sway workspaces (dwm-style tag buttons) ---- */
+#workspaces button {
+    padding: 0 9px;
+    color: @fg;
+    background-color: transparent;
+    box-shadow: inset 0 -2px @fg;          /* dwm's "occupied" marker */
+}
+
+#workspaces button.empty {
+    color: @gray;
+    box-shadow: none;
+}
+
+#workspaces button.visible {               /* shown on another output */
+    background-color: @bg2;
+}
+
+#workspaces button.focused {
+    background-color: @orange;
+    color: @bg0;
+    box-shadow: inset 0 -2px @bg0;
+}
+
+#workspaces button.focused.empty {
+    box-shadow: none;
+}
+
+#workspaces button.urgent {
+    background-color: @red;
+    color: @fg;
+}
+
+#workspaces button:hover {
+    background-color: @bg2;
+    color: @fg;
+    box-shadow: none;
+}
+
+#workspaces button.focused:hover {
+    background-color: @b_orange;
+    color: @bg0;
+}
+
+/* ---- Left ---- */
+#mode {                         /* sway binding mode, e.g. [resize] */
+    color: @b_yellow;
+}
+
+#mpris {
+    color: @b_yellow;
+}
+
+#mpris.paused {
+    color: @gray;
+}
+
+/* ---- Center ---- */
+#custom-weather {
+    color: @b_aqua;
+}
+
+#clock.hour {
+    color: @fg;
+    font-weight: bold;
+}
+
+#clock.date {
+    color: @b_blue;
+}
+
+/* ---- Right ---- */
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: @red;
+}
+
+#idle_inhibitor {
+    color: @fg4;
+}
+
+#idle_inhibitor.activated {     /* idle inhibited: invert like dwm's urgent */
+    background-color: @yellow;
+    color: @bg0;
+}
+
+#pulseaudio {
+    color: @b_blue;
+}
+
+#pulseaudio.muted {
+    color: @gray;
+}
+
+#backlight {
+    color: @b_yellow;
+}
+
+#disk {
+    color: @b_orange;
+}
+
+#memory {
+    color: @b_purple;
+}
+
+#cpu {
+    color: @b_aqua;
+}
+
+#battery {
+    color: @b_green;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @b_green;
+}
+
+/* ---- Warning / critical (work once you add "states" to the module) ---- */
+#battery.warning:not(.charging),
+#cpu.warning,
+#memory.warning,
+#disk.warning {
+    background-color: @yellow;
+    color: @bg0;
+}
+
+#battery.critical:not(.charging),
+#cpu.critical,
+#memory.critical,
+#disk.critical {
+    background-color: @red;
+    color: @fg;
+}
