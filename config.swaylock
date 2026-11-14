@@ -1,0 +1,36 @@
+image=~/pictures/my_wallpapers/totoro_bus_stand.png
+scaling=fill
+
+font=Iosevka Nerd Font Mono
+font-size=24
+
+# indicator
+indicator-radius=100
+indicator-thickness=8
+show-failed-attempts
+indicator-caps-lock
+
+# Gruvbox dark
+color=282828
+inside-color=282828cc
+ring-color=98971a
+line-color=00000000
+separator-color=00000000
+text-color=ebdbb2
+
+inside-clear-color=d79921cc
+ring-clear-color=d79921
+text-clear-color=282828
+
+inside-ver-color=458588cc
+ring-ver-color=83a598
+text-ver-color=ebdbb2
+
+inside-wrong-color=cc241dcc
+ring-wrong-color=fb4934
+text-wrong-color=ebdbb2
+
+key-hl-color=b8bb26
+bs-hl-color=fe8019
+caps-lock-key-hl-color=fabd2f
+caps-lock-bs-hl-color=fe8019
